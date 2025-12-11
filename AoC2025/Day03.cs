@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace AoC2025;
 
-public class Day3
+public class Day03
 {
     //private class Cell
     //{
@@ -11,10 +11,10 @@ public class Day3
     //    public bool IsOn { get; set; }
     //}
     [Theory]
-    [InlineData("AoC2025.Input.d3ps.txt", 357, 2)]
-    [InlineData("AoC2025.Input.d3p1.txt", 17412, 2)]
-    [InlineData("AoC2025.Input.d3ps.txt", 3121910778619, 12)]
-    [InlineData("AoC2025.Input.d3p1.txt", 172681562473501, 12)]
+    [InlineData("AoC2025.Input.03s.txt", 357, 2)]
+    [InlineData("AoC2025.Input.03.txt", 17412, 2)]
+    [InlineData("AoC2025.Input.03s.txt", 3121910778619, 12)]
+    [InlineData("AoC2025.Input.03.txt", 172681562473501, 12)]
     public void Puzzle(string inputFile, long expected, int turnOnCount)
     {
         // get input from embedded resource

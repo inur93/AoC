@@ -1,20 +1,14 @@
-﻿using System.Reflection;
+﻿using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using System.Reflection;
 using System.Text.RegularExpressions;
 
 namespace AoC2025;
 
-public class Day5
+public class Day05
 {
-    //private class Cell
-    //{
-    //    public int Value { get; set; }
-    //    public bool IsOn { get; set; }
-    //}
     [Theory]
-    [InlineData("AoC2025.Input.d5ps.txt", 3, 14)]
-    //[InlineData("AoC2025.Input.d5p1.txt", 509, 123)]
-    //[InlineData("AoC2025.Input.d5ps.txt", 14, true)]
-    //[InlineData("AoC2025.Input.d5p1.txt", 8758, true)]
+    [InlineData("AoC2025.Input.05s.txt", 3, 14)]
+    [InlineData("AoC2025.Input.05.txt", 509, 336790092076620)]
     public void Puzzle(string inputFile, long expected, long extedTotalFreshIngredients)
     {
         // get input from embedded resource
@@ -35,21 +29,38 @@ public class Day5
         var mergedRanges = new List<(long from, long to)>();
         foreach (var range in ranges)
         {
-            var overlappingFromRanges = mergedRanges.Where(x => x.from <= range.from && x.from >= range.from).Select(x => x.to);
-            var overlappingToRanges = mergedRanges.Where(x => x.from <= range.to && x.to >= range.to).Select(x => x.from);
-
             var newFrom = range.from;
             var newTo = range.to;
-            if (overlappingFromRanges.Any())
+            List<(long from, long to)> toRemove = [];
+
+            foreach (var existingRange in mergedRanges)
             {
-                newFrom = Math.Min(overlappingFromRanges.Max(), range.to) + 1;
+                if (existingRange.to < newFrom || existingRange.from > newTo) continue;
+                // left overlap
+                if (existingRange.from <= newFrom) newFrom = existingRange.to + 1;
+                // right overlap 
+                if (existingRange.to >= newTo) newTo = existingRange.from - 1;
+                // cover full range
+                if (existingRange.from <= newFrom && existingRange.to >= newTo)
+                {
+                    newFrom = 1;
+                    newTo = -1; // ensure a invalid range
+                    break;
+                }
+
+                // center
+                if (existingRange.from >= newFrom && existingRange.to <= newTo)
+                {
+                    toRemove.Add(existingRange);
+                }
             }
-            if (overlappingToRanges.Any())
+
+            foreach(var item in toRemove)
             {
-                newTo = Math.Min(overlappingToRanges.Min(), range.from) - 1;
+                mergedRanges.Remove(item);
             }
-            
-            if(newFrom <= newTo)
+
+            if (newFrom <= newTo)
             {
                 mergedRanges.Add((newFrom, newTo));
             }
@@ -68,6 +79,4 @@ public class Day5
         Assert.Equal(extedTotalFreshIngredients, mergedRanges.Sum(r => r.to - r.from + 1));
         Assert.Equal(expected, freshIngredients);
     }
-
-
 }

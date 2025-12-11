@@ -2,13 +2,13 @@
 
 namespace AoC2025;
 
-public class Day1
+public class Day01
 {
     [Theory]
-    [InlineData("AoC2025.Input.d1ps.txt", 3, false)]
-    [InlineData("AoC2025.Input.d1p1.txt", 1023, false)]
-    [InlineData("AoC2025.Input.d1ps.txt", 6, true)]
-    [InlineData("AoC2025.Input.d1p1.txt", 5899, true)]
+    [InlineData("AoC2025.Input.01s.txt", 3, false)]
+    [InlineData("AoC2025.Input.01.txt", 1023, false)]
+    [InlineData("AoC2025.Input.01s.txt", 6, true)]
+    [InlineData("AoC2025.Input.01.txt", 5899, true)]
     public void Puzzle1(string inputFile, int expected, bool countRoundTrips)
     {
         // get input from embedded resource

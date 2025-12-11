@@ -3,13 +3,13 @@ using System.Text.RegularExpressions;
 
 namespace AoC2025;
 
-public class Day2
+public class Day02
 {
     [Theory]
-    [InlineData("AoC2025.Input.d2ps.txt", 1227775554, false)]
-    [InlineData("AoC2025.Input.d2p1.txt", 28844599675, false)]
-    [InlineData("AoC2025.Input.d2ps.txt", 4174379265, true)]
-    [InlineData("AoC2025.Input.d2p1.txt", 48778605167, true)]
+    [InlineData("AoC2025.Input.02s.txt", 1227775554, false)]
+    [InlineData("AoC2025.Input.02.txt", 28844599675, false)]
+    [InlineData("AoC2025.Input.02s.txt", 4174379265, true)]
+    [InlineData("AoC2025.Input.02.txt", 48778605167, true)]
     public void Puzzle1(string inputFile, long expected, bool multipleMatches)
     {
         // get input from embedded resource
