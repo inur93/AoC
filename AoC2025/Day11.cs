@@ -7,7 +7,10 @@ namespace AoC2025;
 
 public class Day11
 {
-    public record Device(string Name, string[] Outputs);
+    public record Device(string Name, string[] Outputs)
+    {
+        public bool Visited { get; set; }
+    }
 
     [Theory]
     [InlineData("AoC2025.Input.11s.txt", 5, "you", new string[0])]
@@ -33,38 +36,50 @@ public class Day11
         var target = new Device("out", []);
         lookup[target.Name] = target;
 
-        var paths = Visit(start, lookup, target.Name, 0, [])
+        var paths = Visit(start, lookup, target.Name, requiredDevices, [])
             .ToList();
 
-        paths = paths
-            .Where(x => requiredDevices.All(rd => x.Contains(rd)))
-            .ToList();
+        //paths = paths
+        //    .Where(x => requiredDevices.All(rd => x.Contains(rd)))
+        //    .ToList();
 
         Assert.Equal(expectedPaths, paths.Count);
     }
 
-    public IEnumerable<List<string>> Visit(Device device, Dictionary<string, Device> devices, string target, int depth, HashSet<string> visited)
+    public List<List<string>> Visit(
+        Device device,
+        Dictionary<string, Device> devices,
+        string target,
+        string[] toMatch,
+        Dictionary<string, List<List<string>>> cache)
     {
-        // running around in circles..
-        if (depth >= devices.Count || visited.Contains(device.Name)) yield break;
-        
-
         if (device.Name == target)
         {
-            yield return [device.Name];
-            yield break;
+            return toMatch.Length == 0 ? [[device.Name]] : [];
         }
 
-        //visited.Add(device.Name);
-        foreach (var d in device.Outputs)
+        device.Visited = true;
+
+        //if (cache.TryGetValue(device.Name, out var cachedPaths))
+        //{
+        //    return cachedPaths;
+        //}
+
+        foreach(var d in device.Outputs)
         {
-            var childPaths = Visit(devices[d], devices, target, depth + 1, visited);
-            foreach (var p in childPaths)
+            if (toMatch.Contains(d))
             {
-                p.Add(device.Name);
-                yield return p;
+
             }
         }
 
+        var paths = device.Outputs
+            .Select(x => devices[x])
+            .Select(d => Visit(d, devices, target, [.. toMatch.Where(tm => tm != d.Name)], cache))
+            .SelectMany(x => x.Select(y => new List<string>(y) { device.Name }))
+            .ToList();
+
+        //cache[device.Name] = paths;
+        return paths;
     }
 }
