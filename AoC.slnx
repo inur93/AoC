@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="AoC2025/AoC2025.csproj" />
   <Project Path="AoC2024/AoC2024.csproj" />
+  <Project Path="AoC2025/AoC2025.csproj" />
+  <Project Path="AoC2026/AoC2026.csproj" Id="16865a91-0ee8-47cf-a394-4ef06ca40dcc" />
 </Solution>
