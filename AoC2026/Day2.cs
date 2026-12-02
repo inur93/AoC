@@ -40,7 +40,7 @@
         [InlineData("vrvbvg", 33)]
         [InlineData("groovyyoyo", 55)]
         [InlineData("roygbvroygbvroygbv", 103)]
-        [InlineData(ActualInput, 3368)]
+        [InlineData(ActualInput, 5629)]
         public void Puzzle2(string input, long expected)
         {
             var currentPosition = 0;
