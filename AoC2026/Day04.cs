@@ -1,11 +1,11 @@
 ﻿using Utils;
 
-namespace AoC2026
+namespace AoC2026;
+
+public class Day04
 {
-    public class Day04
-    {
-        #region TestData
-        private const string ActualInput = @"g??bb
+    #region TestData
+    private const string ActualInput = @"g??bb
 ?rv?g?b?
 ??
 ???o?v?
@@ -4021,91 +4021,79 @@ y?
 ?ry????
 ??";
 
-        private const string TestInput1 = @"rgbrgbrgbr
+    private const string TestInput1 = @"rgbrgbrgbr
 ?rv
 o??v???y
 ??bg?v??
 ??b?????
 ???";
 
+    private const string TestInput2 = @"rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r";
 
-        #endregion
+    #endregion
 
-        [Theory]
-        [InlineData(TestInput1, 16)]
-        //[InlineData(ActualInput, 374)]
-        public void Puzzle1(string input, long expected)
+    [Theory]
+    [InlineData(TestInput1, 16)]
+    [InlineData(ActualInput, 7973)]
+    public void Puzzle1(string input, long expected)
+    {
+        var barcodes = input.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+        var result = barcodes.Sum(Solve);
+        Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData(TestInput2, 16)]
+    [InlineData(ActualInput, 7973)]
+    public void Puzzle2(string input, long expected)
+    {
+        var barcode = input.Replace(Environment.NewLine, "");
+        Assert.Equal(expected, Solve(barcode));
+    }
+
+    private static int Solve(string input)
+    {
+        var chars = input.ToArray();
+        var minimumSequence = chars.Distinct().Count(x => x != '?');
+        if (minimumSequence == 0) return 1;
+        while (!Solve(chars.Chunk(minimumSequence)))
         {
-            var squareCount = 0;
-            var map = input.Split(Environment.NewLine).Select(x => x.ToCharArray()).ToArray();
-
-            var trees = map.SelectMany((row, y) => row.Select((cell, x) => (cell, x, y)))
-                .Where(x => x.cell == '#')
-                .Select(x => (x.x, x.y))
-                .ToList();
-
-            var width = map[0].Length;
-            var height = map.Length;
-
-            foreach (var tree in trees)
-            {
-                for (var size = 1; size < (width - tree.x); size++)
-                {
-                    var cornerB = (tree.x + size, tree.y);
-                    var cornerC = (tree.x + size, tree.y + size);
-                    var cornerD = (tree.x, tree.y + size);
-
-                    if (trees.Contains(cornerB) && trees.Contains(cornerC) && trees.Contains(cornerD))
-                    {
-                        squareCount++;
-                    }
-
-                }
-            }
-            Assert.Equal(expected, squareCount);
+            minimumSequence++;
         }
 
-        [Theory]
-        [InlineData(TestInput11, 1)]
-        [InlineData(TestInput12, 1)]
-        [InlineData(TestInput13, 1)]
-        [InlineData(TestInput14, 6)]
-        [InlineData(TestInput15, 6)]
-        [InlineData(TestInput16, 5)]
-        [InlineData(TestInput17, 196)]
-        [InlineData(ActualInput, 1920)]
-        public void Puzzle2(string input, long expected)
+        return minimumSequence;
+    }
+
+
+    private static bool Solve(IEnumerable<char[]> chunks)
+    {
+        var truth = new char[chunks.First().Length];
+        foreach (var chunk in chunks)
         {
-            var squareCount = 0;
-            var map = input.Split(Environment.NewLine).Select(x => x.ToCharArray()).ToArray();
-
-            var trees = map.SelectMany((row, y) => row.Select((cell, x) => (cell, x, y)))
-                .Where(x => x.cell == '#')
-                .Select(x => new Vector(x.x, x.y))
-                .ToList();
-
-            var edges = new List<Edge>();
-
-            for (var i = 0; i < trees.Count - 1; i++)
+            for (var i = 0; i < chunk.Length; i++)
             {
-                for (var j = i + 1; j < trees.Count; j++)
+                if (chunk[i] == '?') continue;
+                if (truth[i] != '\0' && chunk[i] != truth[i])
                 {
-                    var a = trees[i];
-                    var b = trees[j];
-
-                    var down = a.Sub(b).RotateRight();
-
-                    var c = a.Add(down);
-                    var d = b.Add(down);
-                    if (trees.Contains(c) && trees.Contains(d))
-                    {
-                        squareCount++;
-                    }
-
+                    // Conflict found, handle accordingly
+                    return false; // Return false if a conflict is found
                 }
+                truth[i] = chunk[i];
             }
-
-            Assert.Equal(expected, squareCount / 2);
         }
+        return true; // Return true if no conflicts are found
     }
 }
