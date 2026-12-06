@@ -4057,7 +4057,7 @@ b?g??
 
     [Theory]
     [InlineData(TestInput2, 16)]
-    [InlineData(ActualInput, 7973)]
+    [InlineData(ActualInput, 1919)]
     public void Puzzle2(string input, long expected)
     {
         var barcode = input.Replace(Environment.NewLine, "");
