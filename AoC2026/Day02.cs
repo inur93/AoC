@@ -1,6 +1,6 @@
 ﻿namespace AoC2026
 {
-    public class Day2
+    public class Day02
     {
         private static readonly Dictionary<char, int> WaypointIndex = new()
         {

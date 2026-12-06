@@ -1,6 +1,6 @@
 ﻿namespace AoC2026
 {
-    public class Day1
+    public class Day01
     {
         private const string TestInput = @"
 57
